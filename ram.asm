@@ -478,6 +478,11 @@ MSUPackRequest = $7EBE7C          ;
 MSULoadedTrack = $7EBE7D          ;
 MSUResumeTrack = $7EBE7F          ;
 
+SpriteSheetUW1 = $7EBE8C          ; Current room's sprite sheets, from its header
+SpriteSheetUW2 = $7EBE8D          ;
+SpriteSheetUW3 = $7EBE8E          ;
+SpriteSheetUW4 = $7EBE8F          ;
+
 ClockHours = $7EBE90              ; Clock Hours
 ClockMinutes = $7EBE94            ; Clock Minutes
 ClockSeconds = $7EBE98            ; Clock Seconds

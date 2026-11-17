@@ -2710,3 +2710,28 @@ org $068D9B
 	JSL TektitePrep
 	CMP.b #$01 : ROL
 warnpc $068DA2
+
+;===================================================================================================
+; Room headers: 32-byte records in roomheaders.asm, with each room's own sprite sheets
+;===================================================================================================
+org $01B5D8
+	JSL SetUpRoomHeaderPointer
+	JMP.w $01B5EA
+warnpc $01B5EA
+
+org $01B64B
+	JSL SetUpSpriteSheets
+	NOP
+warnpc $01B650
+
+; LoadTransAuxGFX_sprite: X = sprite set * 4
+org $00D756 : JSL GetSpriteSheet1 : SEP #$10 : JMP.w $D765
+org $00D774 : JSL GetSpriteSheet2 : SEP #$10 : JMP.w $D783
+org $00D792 : JSL GetSpriteSheet3 : SEP #$10 : JMP.w $D7A1
+org $00D7B0 : JSL GetSpriteSheet4 : SEP #$10 : JMP.w $D7BF
+
+; InitializeTilesets: Y = sprite set * 4
+org $00E1FB : TYX : JSL GetSpriteSheet1 : JMP.w $E208
+org $00E20A : TYX : JSL GetSpriteSheet2 : JMP.w $E217
+org $00E219 : TYX : JSL GetSpriteSheet3 : JMP.w $E226
+org $00E228 : TYX : JSL GetSpriteSheet4 : JMP.w $E235
