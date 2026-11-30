@@ -1994,12 +1994,13 @@ SetUpSpriteSheets:
 
 ;===================================================================================================
 ; Replace the SheetsTable_AA3 reads in both sprite sheet loaders. Indoors the room's own sheets
-; are used. A sheet of 0 keeps the last loaded one, as in vanilla, and the last loaded cache
+; are used, except for the dungeon map's sprite sets ($0AA3 >= $80). A sheet of 0 keeps the last loaded one, as in vanilla, and the last loaded cache
 ; ($7EC2FC-F) is kept up to date so every routine that reads it agrees with the room.
 ; X = sprite set * 4, 16-bit; A 8-bit. Returns the sheet to load in A.
 ;===================================================================================================
 macro GetSpriteSheet(slot, room_sheet)
 	LDA.b IndoorsFlag : BEQ .table
+	LDA.l $7E0AA3 : BMI .table ; dungeon map sprite sets ($80+) come from the table
 	LDA.l <room_sheet>
 	BRA .cache
 
