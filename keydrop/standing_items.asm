@@ -681,6 +681,7 @@ KeyGet:
         LDA.w SprItemIndex, X : STA.w SpawnedItemIndex
         LDA.w SprItemFlags, X : STA.w SpawnedItemFlag
         STY.b Scrap00
+        LDA.b #$01 : STA.l ShopEnableCount ; a pot or drop pickup is never a shop purchase
         LDA.w SprItemMWPlayer, X : STA.l !MULTIWORLD_ITEM_PLAYER_ID
         STA.l !MULTIWORLD_SPRITEITEM_PLAYER_ID : BNE .receive
         PHX
@@ -693,7 +694,8 @@ KeyGet:
                 .countIt
                 LDA.l StandingItemCounterMask : AND SpawnedItemFlag : BEQ ++
                     JSL AddInventory
-                ++ PLX : PLA : RTL
+                ++ LDA.b #$00 : STA.l ShopEnableCount
+                PLX : PLA : RTL
             + CMP.b #$AF : beq .countIt ; universal key
             CMP.b #$24 : beq .countIt   ; small key for this dungeon
         .skip PLX
@@ -701,6 +703,7 @@ KeyGet:
         JSL Player_HaltDashAttackLong
         TYA : JSL AttemptItemSubstitution : JSL ResolveLootIDLong : TAY
         JSL Link_ReceiveItem
+        LDA.b #$00 : STA.l ShopEnableCount
     PLA : DEC : RTL
 
 KeyTable:
