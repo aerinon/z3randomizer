@@ -103,11 +103,11 @@ PitWarpTransitionOverride:
   LDA.l LandingZoneData, X
   BIT.w #$8000 : BNE .normal_transition_16
 
-  ; Offset 2: Link Y -> LinkPosY
-  LDA.l LandingZoneData+2, X : STA.b LinkPosY
+  ; Offset 2: Link Y -> LinkPosY, and the per-frame cache ($0FC4) a solid sprite restores Link to
+  LDA.l LandingZoneData+2, X : STA.b LinkPosY : STA.w $0FC4
 
-  ; Offset 4: Link X -> LinkPosX
-  LDA.l LandingZoneData+4, X : STA.b LinkPosX
+  ; Offset 4: Link X -> LinkPosX, and its cache ($0FC2)
+  LDA.l LandingZoneData+4, X : STA.b LinkPosX : STA.w $0FC2
 
   ; Offset 6: Scroll X -> BG1H and BG2H
   LDA.l LandingZoneData+6, X : STA.b BG1H : STA.b BG2H
